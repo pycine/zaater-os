@@ -1,0 +1,51 @@
+# Yocto / OpenEmbedded build output
+build/
+build-*/
+tmp/
+sstate-cache/
+downloads/
+deploy/
+cache/
+*.rootfs.*
+*.wic
+*.wic.bz2
+*.tar.bz2
+*.ext4
+*.manifest
+*.testdata.json
+
+# Cross-compiled objects and libraries
+*.o
+*.a
+*.so
+*.so.*
+*.lo
+*.la
+*.d
+*.ko
+*.dtb
+*.dtbo
+*.elf
+*.bin
+*.img
+
+# Kernel build leftovers
+Module.symvers
+modules.order
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Local runtime state
+*.state
+*.log
