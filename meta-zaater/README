@@ -1,0 +1,77 @@
+meta-zaater
+===========
+
+Yocto layer for Zaater OS, a custom Embedded Linux distribution for a
+Raspberry Pi 3B+ irrigation field gateway.
+
+The layer currently provides a minimal image (`zaater-image`) built on
+`packagegroup-core-boot`, plus a `nano` recipe so the image has an editor on
+the serial console.
+
+Status: early. The image boots on a Raspberry Pi 3B+ over UART; the MQTT
+broker, sensor ingest, and inference components are not in the layer yet.
+
+Dependencies
+============
+
+  URI: https://git.openembedded.org/openembedded-core
+  branch: wrynose
+
+  URI: https://git.yoctoproject.org/meta-yocto
+  branch: wrynose
+
+  URI: https://git.yoctoproject.org/meta-raspberrypi
+  branch: wrynose
+
+Exact revisions used for the reference build are recorded in
+`../build-config/sources-fixed-revisions.json`.
+
+Layer series compatibility is `wrynose`. Bump `LAYERSERIES_COMPAT_meta-zaater`
+in `conf/layer.conf` when moving to a newer release series.
+
+Maintainer: Muhammad Yacin <yassinedaoudi67@gmail.com>
+
+Table of Contents
+=================
+
+  I. Adding the meta-zaater layer to your build
+ II. Recipes
+III. Building
+
+
+I. Adding the meta-zaater layer to your build
+=============================================
+
+Add the layer to an existing build:
+
+    bitbake-layers add-layer /path/to/zaater-os/meta-zaater
+
+Then select the image:
+
+    MACHINE = "raspberrypi3-64"
+    ENABLE_UART = "1"
+
+Full from-scratch instructions are in `../docs/build.md`.
+
+
+II. Recipes
+===========
+
+  recipes-zaater/images/zaater-image.bb
+      Minimal image: `packagegroup-core-boot` + `nano`, `inherit image`.
+
+  recipes-nano/nano/nano_9.3.bb
+      GNU nano 9.3 from upstream tarball, with the `tiny` PACKAGECONFIG
+      option available for size-constrained builds.
+
+  recipes-example/example/example_0.1.bb
+      Leftover from `bitbake-layers create-layer`; unused, safe to delete.
+
+
+III. Building
+=============
+
+    bitbake zaater-image
+
+The WIC image lands in `tmp/deploy/images/raspberrypi3-64/` as
+`zaater-image-raspberrypi3-64.rootfs.wic.bz2` with a matching `.bmap`.

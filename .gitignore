@@ -9,6 +9,8 @@ cache/
 *.rootfs.*
 *.wic
 *.wic.bz2
+*.wic.bmap
+*.bmap
 *.tar.bz2
 *.ext4
 *.manifest

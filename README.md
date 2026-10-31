@@ -2,8 +2,10 @@
 
 Custom Embedded Linux distribution for an ML-driven irrigation field gateway.
 
-> **Status:** work in progress. This repository currently contains only
-> documentation; there is no code or build configuration yet.
+> **Status:** work in progress. The Yocto layer (`meta-zaater`) and a minimal
+> bootable image exist and have been built for the Raspberry Pi 3B+. The MQTT
+> broker, sensor ingest, inference, and actuation components are not implemented
+> yet.
 
 ## Overview
 
@@ -68,6 +70,23 @@ weather data, feeds them to the inference step, and acts on the outcome.
 5. The decision drives the irrigation schedule and the valve/pump output.
 6. Results and device health are logged on the gateway.
 
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `meta-zaater/` | Yocto layer: `zaater-image` recipe, `nano`, layer config |
+| `build-config/` | Recorded `bitbake-setup` configuration and pinned upstream revisions |
+| `docs/build.md` | How to reproduce the image from this repository |
+
+## Building
+
+```bash
+bitbake zaater-image
+```
+
+See [`docs/build.md`](docs/build.md) for host requirements, pinned upstream
+revisions, the full build procedure, flashing, and the serial console.
+
 ## Design considerations
 
 - **Offline first:** inference and scheduling live on the gateway; the network is
@@ -75,14 +94,16 @@ weather data, feeds them to the inference step, and acts on the outcome.
 - **Constrained target:** the Pi 3B+ is treated as a real embedded target —
   fixed-function read-only rootfs, small image, and no unnecessary userspace.
 - **Reproducible images:** the distribution is defined declaratively with Yocto
-  metadata so an image can be rebuilt bit-for-bit.
+  metadata, and every upstream revision used for the reference build is pinned in
+  `build-config/sources-fixed-revisions.json`.
 - **Long-running reliability:** the gateway is expected to run unattended, so it
   needs watchdog and fault-recovery behaviour (see
   [embedded-linux-fault-recovery](https://github.com/pycine/embedded-linux-fault-recovery)).
 
 ## Roadmap
 
-- [ ] Yocto layer and image recipe (`meta-zaater`, `zaater-image`)
+- [x] Yocto layer and image recipe (`meta-zaater`, `zaater-image`)
+- [ ] Read-only rootfs and A/B update strategy
 - [ ] MQTT broker and gateway service on the image
 - [ ] ESP32 sensor node firmware
 - [ ] Sensor ingest pipeline in C/C++
@@ -92,4 +113,4 @@ weather data, feeds them to the inference step, and acts on the outcome.
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
