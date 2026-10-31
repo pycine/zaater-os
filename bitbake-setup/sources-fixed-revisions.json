@@ -1,0 +1,32 @@
+{
+    "sources": {
+        "bitbake": {
+            "git-remote": {
+                "branch": "2.18",
+                "rev": "6e260eb6ab1631607ea414d9ff8ede1155faa5d9",
+                "uri": "https://git.openembedded.org/bitbake"
+            }
+        },
+        "meta-yocto": {
+            "git-remote": {
+                "branch": "wrynose",
+                "rev": "7c25b11156553145fa6b241a2d4f65d94438f804",
+                "uri": "https://git.yoctoproject.org/meta-yocto"
+            }
+        },
+        "openembedded-core": {
+            "git-remote": {
+                "branch": "wrynose",
+                "rev": "884a91e689d545238cfabd7926c93663950ca286",
+                "uri": "https://git.openembedded.org/openembedded-core"
+            }
+        },
+        "yocto-docs": {
+            "git-remote": {
+                "branch": "wrynose",
+                "rev": "197ed05f4f157432e7fcab63ced8df1249217366",
+                "uri": "https://git.yoctoproject.org/yocto-docs"
+            }
+        }
+    }
+}

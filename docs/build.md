@@ -5,7 +5,7 @@ How to reproduce the `zaater-image` for a Raspberry Pi 3B+ from this repository.
 The image is built with the Yocto Project. Everything needed is declared here:
 the layer lives in [`meta-zaater/`](../meta-zaater), and the exact upstream
 revisions used for the reference build are pinned in
-[`build-config/sources-fixed-revisions.json`](../build-config/sources-fixed-revisions.json).
+[`bitbake-setup/sources-fixed-revisions.json`](../bitbake-setup/sources-fixed-revisions.json).
 
 ## Pinned components
 
@@ -39,8 +39,8 @@ records the configuration under `config/` in the build tree. The recorded
 source set is checked in here:
 
 ```bash
-bitbake-setup init build-config/config-upstream.json \
-    --source-overrides build-config/sources-fixed-revisions.json
+bitbake-setup init bitbake-setup/config-upstream.json \
+    --source-overrides bitbake-setup/sources-fixed-revisions.json
 ```
 
 Then add this layer to the resulting build:

@@ -75,7 +75,7 @@ weather data, feeds them to the inference step, and acts on the outcome.
 | Path | Contents |
 | --- | --- |
 | `meta-zaater/` | Yocto layer: `zaater-image` recipe, `nano`, layer config |
-| `build-config/` | Recorded `bitbake-setup` configuration and pinned upstream revisions |
+| `bitbake-setup/` | Recorded `bitbake-setup` configuration and pinned upstream revisions |
 | `docs/build.md` | How to reproduce the image from this repository |
 
 ## Building
@@ -95,7 +95,7 @@ revisions, the full build procedure, flashing, and the serial console.
   fixed-function read-only rootfs, small image, and no unnecessary userspace.
 - **Reproducible images:** the distribution is defined declaratively with Yocto
   metadata, and every upstream revision used for the reference build is pinned in
-  `build-config/sources-fixed-revisions.json`.
+  `bitbake-setup/sources-fixed-revisions.json`.
 - **Long-running reliability:** the gateway is expected to run unattended, so it
   needs watchdog and fault-recovery behaviour (see
   [embedded-linux-fault-recovery](https://github.com/pycine/embedded-linux-fault-recovery)).

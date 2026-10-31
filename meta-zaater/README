@@ -24,7 +24,7 @@ Dependencies
   branch: wrynose
 
 Exact revisions used for the reference build are recorded in
-`../build-config/sources-fixed-revisions.json`.
+`../bitbake-setup/sources-fixed-revisions.json`.
 
 Layer series compatibility is `wrynose`. Bump `LAYERSERIES_COMPAT_meta-zaater`
 in `conf/layer.conf` when moving to a newer release series.
