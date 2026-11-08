@@ -15,11 +15,20 @@ revisions used for the reference build are pinned in
 | `bitbake` | `https://git.openembedded.org/bitbake` | `2.18` | `6e260eb6ab1631607ea414d9ff8ede1155faa5d9` |
 | `meta-yocto` | `https://git.yoctoproject.org/meta-yocto` | `wrynose` | `7c25b11156553145fa6b241a2d4f65d94438f804` |
 | `meta-raspberrypi` | `https://git.yoctoproject.org/meta-raspberrypi` | `wrynose` | `919588393f41b48cb6c5d832aa35e58a19b6762d` |
+| `meta-openembedded` | `https://git.openembedded.org/meta-openembedded` | `wrynose` | `c734c2cb9713dbd6d50697a9f6c25ebdf3ae589e` |
 | `meta-zaater` | this repository | — | `main` |
 
 Note that `wrynose` is assembled from separate repositories; there is no
 aggregate `poky` branch for this series. Use `openembedded-core` plus
 `meta-yocto` rather than a single `poky` clone.
+
+Three layers from `meta-openembedded` are required:
+
+- `meta-oe` — common OpenEmbedded recipes
+- `meta-python` — Python recipes (a dependency of `meta-networking`)
+- `meta-networking` — provides the `mosquitto` MQTT broker installed by
+  `zaater-image`; `meta-zaater` declares it as `networking-layer` in
+  `LAYERDEPENDS`
 
 ## Host requirements
 
@@ -49,8 +58,14 @@ Then add this layer to the resulting build:
 cd <setup-dir>/build
 source oe-init-build-env .
 bitbake-layers add-layer /path/to/zaater-os/meta-zaater
+bitbake-layers add-layer <setup-dir>/layers/meta-openembedded/meta-oe
+bitbake-layers add-layer <setup-dir>/layers/meta-openembedded/meta-python
+bitbake-layers add-layer <setup-dir>/layers/meta-openembedded/meta-networking
 bitbake zaater-image
 ```
+
+`meta-openembedded` is not part of the pinned `bitbake-setup` source set yet;
+clone it next to the other layers as shown in Option B first.
 
 ## Option B: manual, from pinned revisions
 
@@ -67,6 +82,9 @@ git -C meta-yocto checkout 7c25b11156553145fa6b241a2d4f65d94438f804
 
 git clone -b wrynose https://git.yoctoproject.org/meta-raspberrypi
 git -C meta-raspberrypi checkout 919588393f41b48cb6c5d832aa35e58a19b6762d
+
+git clone -b wrynose https://git.openembedded.org/meta-openembedded
+git -C meta-openembedded checkout c734c2cb9713dbd6d50697a9f6c25ebdf3ae589e
 
 git clone https://github.com/pycine/zaater-os
 ```
@@ -86,6 +104,9 @@ BBLAYERS ?= " \
   ${TOPDIR}/../layers/meta-yocto/meta-poky \
   ${TOPDIR}/../layers/meta-yocto/meta-yocto-bsp \
   ${TOPDIR}/../layers/meta-raspberrypi \
+  ${TOPDIR}/../layers/meta-openembedded/meta-oe \
+  ${TOPDIR}/../layers/meta-openembedded/meta-python \
+  ${TOPDIR}/../layers/meta-openembedded/meta-networking \
   ${TOPDIR}/../layers/zaater-os/meta-zaater \
   "
 ```
