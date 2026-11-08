@@ -6,10 +6,11 @@ Raspberry Pi 3B+ irrigation field gateway.
 
 The layer currently provides a minimal image (`zaater-image`) built on
 `packagegroup-core-boot`, plus a `nano` recipe so the image has an editor on
-the serial console.
+the serial console and the `mosquitto` MQTT broker.
 
-Status: early. The image boots on a Raspberry Pi 3B+ over UART; the MQTT
-broker, sensor ingest, and inference components are not in the layer yet.
+Status: early. The image boots on a Raspberry Pi 3B+ over UART. The MQTT broker
+is installed from `meta-networking` with its default configuration; sensor
+ingest and inference components are not in the layer yet.
 
 Dependencies
 ============
@@ -22,6 +23,14 @@ Dependencies
 
   URI: https://git.yoctoproject.org/meta-raspberrypi
   branch: wrynose
+
+  URI: https://git.openembedded.org/meta-openembedded
+  branch: wrynose
+  layers: meta-oe, meta-python, meta-networking
+
+`networking-layer` (provided by `meta-openembedded/meta-networking`) is
+required because `zaater-image` installs `mosquitto`. The other two
+meta-openembedded layers are pulled in as dependencies of `meta-networking`.
 
 Exact revisions used for the reference build are recorded in
 `../bitbake-setup/sources-fixed-revisions.json`.
@@ -57,8 +66,9 @@ Full from-scratch instructions are in `../docs/build.md`.
 II. Recipes
 ===========
 
-  recipes-zaater/images/zaater-image.bb
-      Minimal image: `packagegroup-core-boot` + `nano`, `inherit image`.
+  recipes-core/images/zaater-image.bb
+      Minimal image: `packagegroup-core-boot` + `nano` + `mosquitto`,
+      `inherit image`.
 
   recipes-nano/nano/nano_9.3.bb
       GNU nano 9.3 from upstream tarball, with the `tiny` PACKAGECONFIG
