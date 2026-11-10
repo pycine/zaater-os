@@ -16,6 +16,7 @@ revisions used for the reference build are pinned in
 | `meta-yocto` | `https://git.yoctoproject.org/meta-yocto` | `wrynose` | `7c25b11156553145fa6b241a2d4f65d94438f804` |
 | `meta-raspberrypi` | `https://git.yoctoproject.org/meta-raspberrypi` | `wrynose` | `919588393f41b48cb6c5d832aa35e58a19b6762d` |
 | `meta-openembedded` | `https://git.openembedded.org/meta-openembedded` | `wrynose` | `c734c2cb9713dbd6d50697a9f6c25ebdf3ae589e` |
+| `meta-tensorflow` | `https://git.yoctoproject.org/meta-tensorflow` | `wrynose` | `8df8899470a940cb20860a838500b22ac71b080d` |
 | `meta-zaater` | this repository | — | `main` |
 
 Note that `wrynose` is assembled from separate repositories; there is no
@@ -29,6 +30,9 @@ Three layers from `meta-openembedded` are required:
 - `meta-networking` — provides the `mosquitto` MQTT broker installed by
   `zaater-image`; `meta-zaater` declares it as `networking-layer` in
   `LAYERDEPENDS`
+
+The `meta-tensorflow` layer provides `tensorflow-lite` and is declared as
+`meta-tensorflow` in `LAYERDEPENDS`.
 
 ## Host requirements
 
@@ -61,11 +65,13 @@ bitbake-layers add-layer /path/to/zaater-os/meta-zaater
 bitbake-layers add-layer <setup-dir>/layers/meta-openembedded/meta-oe
 bitbake-layers add-layer <setup-dir>/layers/meta-openembedded/meta-python
 bitbake-layers add-layer <setup-dir>/layers/meta-openembedded/meta-networking
+bitbake-layers add-layer <setup-dir>/layers/meta-tensorflow
 bitbake zaater-image
 ```
 
-`meta-openembedded` is not part of the pinned `bitbake-setup` source set yet;
-clone it next to the other layers as shown in Option B first.
+`meta-openembedded` and `meta-tensorflow` are not part of the pinned
+`bitbake-setup` source set yet; clone them next to the other layers as shown
+in Option B first.
 
 ## Option B: manual, from pinned revisions
 
@@ -85,6 +91,9 @@ git -C meta-raspberrypi checkout 919588393f41b48cb6c5d832aa35e58a19b6762d
 
 git clone -b wrynose https://git.openembedded.org/meta-openembedded
 git -C meta-openembedded checkout c734c2cb9713dbd6d50697a9f6c25ebdf3ae589e
+
+git clone -b wrynose https://git.yoctoproject.org/meta-tensorflow
+git -C meta-tensorflow checkout 8df8899470a940cb20860a838500b22ac71b080d
 
 git clone https://github.com/pycine/zaater-os
 ```
@@ -107,6 +116,7 @@ BBLAYERS ?= " \
   ${TOPDIR}/../layers/meta-openembedded/meta-oe \
   ${TOPDIR}/../layers/meta-openembedded/meta-python \
   ${TOPDIR}/../layers/meta-openembedded/meta-networking \
+  ${TOPDIR}/../layers/meta-tensorflow \
   ${TOPDIR}/../layers/zaater-os/meta-zaater \
   "
 ```
@@ -119,7 +129,23 @@ ENABLE_UART = "1"
 
 # 64-bit userspace on a Pi 3B+; matches the reference build
 DISTRO = "poky"
+
+# Wi-Fi support (Pi wireless firmware and kernel modules)
+MACHINE_FEATURES += "wifi"
+
+# Required to use the Synaptics/Broadcom BCM43455 firmware
+# (meta-raspberrypi's linux-firmware-rpidistro); the build fails on
+# license acceptance without it
+LICENSE_FLAGS_ACCEPTED:append = " synaptics-killswitch"
 ```
+
+`conf/local.conf` is per-build and lives outside this repository (the build
+directory is git-ignored). Keep project-wide settings here in the docs, or
+move them into a distro config, rather than committing the file itself.
+
+The Wi-Fi credentials themselves are not in `local.conf`: the layer's
+`wpa-supplicant` append installs `/etc/wpa_supplicant.conf`, and the committed
+copy uses `psk=<psk>` as a placeholder you must replace before building.
 
 Build:
 
