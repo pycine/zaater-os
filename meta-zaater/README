@@ -6,10 +6,13 @@ Raspberry Pi 3B+ irrigation field gateway.
 
 The layer currently provides a minimal image (`zaater-image`) built on
 `packagegroup-core-boot`, plus a `nano` recipe so the image has an editor on
-the serial console and the `mosquitto` MQTT broker.
+the serial console, the `mosquitto` MQTT broker, and the Wi-Fi stack
+(firmware, kernel modules and `wpa-supplicant`). TensorFlow Lite is installed
+for on-device inference.
 
 Status: early. The image boots on a Raspberry Pi 3B+ over UART. The MQTT broker
-is installed from `meta-networking` with its default configuration; sensor
+is installed from `meta-networking` with its default configuration; Wi-Fi
+credentials are a placeholder that must be filled in before building; sensor
 ingest and inference components are not in the layer yet.
 
 Dependencies
@@ -68,7 +71,15 @@ II. Recipes
 
   recipes-core/images/zaater-image.bb
       Minimal image: `packagegroup-core-boot` + `nano` + `mosquitto`,
+      `tensorflow-lite` and the Wi-Fi stack (Broadcom firmware, `brcmfmac`
+      kernel modules, `wpa-supplicant`, `iw`, `wireless-regdb-static`),
       `inherit image`.
+
+  recipes-connectivity/wpa-supplicant/wpa-supplicant_%.bbappend
+      Installs a custom `/etc/wpa_supplicant.conf`. The committed file uses
+      `psk=<psk>` as a placeholder: replace it with the real passphrase, or
+      the 64-hex output of `wpa_passphrase <ssid> <passphrase>`, before
+      building. Do not commit real credentials.
 
   recipes-nano/nano/nano_9.3.bb
       GNU nano 9.3 from upstream tarball, with the `tiny` PACKAGECONFIG
