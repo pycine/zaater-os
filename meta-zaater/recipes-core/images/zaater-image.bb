@@ -7,5 +7,10 @@ IMAGE_INSTALL = "packagegroup-core-boot nano mosquitto tensorflow-lite init-ifup
     wpa-supplicant iw wireless-regdb-static"
 IMAGE_FEATURES += "ssh-server-openssh"
 IMAGE_INSTALL += "packagegroup-core-buildessential"
+IMAGE_INSTALL += "rauc libubootenv-bin"
+ROOTFS_POSTPROCESS_COMMAND += "set_lab_version;"
 
+set_lab_version() {
+    echo "v1.1.0" > ${IMAGE_ROOTFS}${sysconfdir}/lab-version
+}
 inherit core-image
