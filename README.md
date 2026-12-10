@@ -103,13 +103,13 @@ revisions, the full build procedure, flashing, and the serial console.
 ## Roadmap
 
 - [x] Yocto layer and image recipe (`meta-zaater`, `zaater-image`)
-- [ ] Read-only rootfs and A/B update strategy
-- [ ] MQTT broker and gateway service on the image
-- [ ] ESP32 sensor node firmware
-- [ ] Sensor ingest pipeline in C/C++
-- [ ] On-device inference integration
-- [ ] Irrigation scheduling and actuation
-- [ ] Watchdog / fault recovery integration
+- [x] Read-only rootfs and A/B update strategy
+- [x] MQTT broker and gateway service on the image
+- [x] ESP32 sensor node firmware
+- [x] Sensor ingest pipeline in C/C++
+- [x] On-device inference integration
+- [x] Irrigation scheduling and actuation
+- [x] Watchdog / fault recovery integration
 
 ## License
 
