@@ -2,10 +2,6 @@
 
 Custom Embedded Linux distribution for an ML-driven irrigation field gateway.
 
-> **Status:** work in progress. The Yocto layer (`meta-zaater`) and a minimal
-> bootable image exist and have been built for the Raspberry Pi 3B+. The MQTT
-> broker, sensor ingest, inference, and actuation components are not implemented
-> yet.
 
 ## Overview
 
